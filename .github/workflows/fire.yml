@@ -1,0 +1,111 @@
+name: FIRE 六策略盘后预选
+on:
+  schedule:
+    # Shanghai 17:27, 18:17, 20:47, then next morning at 08:17.
+    - cron: '27 9 * * 1-5'
+    - cron: '17 10 * * 1-5'
+    - cron: '47 12 * * 1-5'
+    - cron: '17 0 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '信号日期 YYYY-MM-DD，默认最近已收盘交易日'
+        required: false
+        type: string
+      independent:
+        description: '仅用行情独立扫描，忽略上游选股文件'
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - 'requirements.txt'
+      - '.github/workflows/fire.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: fire-daily-main
+  cancel-in-progress: false
+jobs:
+  screen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install and test
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m unittest discover -s tests -v
+      - name: Restore TDX archive cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .cache/zip
+          key: fire-tdx-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fire-tdx-
+      - name: Check report and screen
+        id: screen
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+          INDEPENDENT: ${{ inputs.independent }}
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]]; then args+=(--bootstrap --force); fi
+          if [[ -n "$INPUT_DATE" ]]; then args+=(--date "$INPUT_DATE"); fi
+          if [[ "$INDEPENDENT" == true ]]; then args+=(--independent); fi
+          code=0
+          python -u fire.py "${args[@]}" || code=$?
+          echo "status=$code" >> "$GITHUB_OUTPUT"
+          if [[ "$code" != 0 && "$code" != 2 ]]; then exit "$code"; fi
+          if [[ -f reports/latest.md ]]; then cat reports/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Archive the report without overwriting other changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- reports
+          if git diff --cached --quiet; then echo 'No report changes.'; exit 0; fi
+          git commit -m "FIRE daily watchlist $(date +%F)"
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+            sleep 3
+          done
+          exit 1
+      - name: Clean and cache only new TDX archives
+        if: always()
+        id: cache
+        run: |
+          mkdir -p .cache/zip
+          python - <<'PY'
+          import os, time
+          from pathlib import Path
+          files=sorted(Path(".cache/zip").glob("*.zip"))
+          for p in files[:-100]:
+              p.unlink()
+          print("save="+str(bool(files) and any(time.time()-p.stat().st_mtime<1500 for p in files[-100:])).lower(), file=open(os.environ['GITHUB_OUTPUT'],'a'))
+          PY
+      - uses: actions/cache/save@v5
+        if: always() && steps.cache.outputs.save == 'true'
+        continue-on-error: true
+        with:
+          path: .cache/zip
+          key: fire-tdx-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Signal an incomplete report for the next retry
+        if: steps.screen.outputs.status == '2'
+        run: |
+          echo "::error::Six strategies not fully verified. The next scheduled scan will retry."
+          exit 1

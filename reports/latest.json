@@ -1,21 +1,29 @@
 {
   "schema": 1,
-  "date": "2026-12-18",
-  "next_session": "2026-12-21",
+  "date": "2026-12-21",
+  "next_session": "2026-12-22",
   "complete": true,
   "pending": [],
-  "distinct": 4,
-  "overlaps": {},
+  "distinct": 8,
+  "overlaps": {
+    "002212": {
+      "name": "天融信",
+      "strategies": [
+        "G3 单独运行",
+        "Core-Rebound"
+      ]
+    }
+  },
   "strategies": {
     "rl": {
       "name": "RL-Dragon+",
       "status": "门控关闭",
       "enabled": false,
-      "reason": "最高 3 板，近 3 日最高 4 板，跌停 10 家，连板晋级率 28.6%",
+      "reason": "最高 4 板，近 3 日最高 4 板，跌停 9 家，连板晋级率 60.0%",
       "gap": "−3% 至 +7%",
       "rank": "只核对最高排名一只，不递补",
       "limit": "每日最多 1 只",
-      "source": "daily-master-quant",
+      "source": "独立日线",
       "candidates": [],
       "missing": []
     },
@@ -27,24 +35,24 @@
       "gap": "正常交易且开盘不封涨跌停",
       "rank": "优先 A 池，同池按前 20 日均额降序，A 不降 B",
       "limit": "最多在持 1 只，已有仓位须跳过",
-      "source": "top",
+      "source": "独立日线",
       "candidates": [
         {
-          "code": "002031",
-          "name": "巨轮智能",
-          "close": 5.57,
-          "note": "A 池 · 3 分 · 前 20 日均额 4.94 亿",
-          "low": 5.02,
-          "high": 6.12,
+          "code": "002212",
+          "name": "天融信",
+          "close": 7.55,
+          "note": "A 池 · 3 分 · 前 20 日均额 7.74 亿",
+          "low": 6.81,
+          "high": 8.3,
           "tier": "A"
         },
         {
-          "code": "603360",
-          "name": "百傲化学",
-          "close": 11.94,
-          "note": "A 池 · 3 分 · 前 20 日均额 4.74 亿",
-          "low": 10.76,
-          "high": 13.12,
+          "code": "600571",
+          "name": "信雅达",
+          "close": 11.14,
+          "note": "A 池 · 3 分 · 前 20 日均额 3.68 亿",
+          "low": 10.04,
+          "high": 12.24,
           "tier": "A"
         }
       ],
@@ -54,35 +62,76 @@
       "name": "V3-Next",
       "status": "门控关闭",
       "enabled": false,
-      "reason": "沪深300 3990.70 / MA20 4005.04",
+      "reason": "沪深300 3987.46，MA20 为 4006.50",
       "gap": "−2% 至 −0.5%，不含上界",
       "rank": "VWAP 乖离升序，保留前 20 名",
       "limit": "每日最多 2 只",
-      "source": "V1125",
+      "source": "独立日线",
       "candidates": [],
       "missing": []
     },
     "core": {
       "name": "Core-Rebound",
-      "status": "无候选",
+      "status": "有候选",
       "enabled": true,
       "reason": "前 20 日均额至少 5 亿，换手低于 20%",
       "gap": "−5% 至 +6%",
       "rank": "前 20 日均额降序",
       "limit": "每日最多 2 只",
-      "source": "V1125",
-      "candidates": [],
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "000066",
+          "name": "中国长城",
+          "close": 13.77,
+          "note": "均额 29.63 亿 · 换手 10.40%",
+          "low": 13.09,
+          "high": 14.59
+        },
+        {
+          "code": "605488",
+          "name": "福莱新材",
+          "close": 54.96,
+          "note": "均额 21.43 亿 · 换手 15.08%",
+          "low": 52.22,
+          "high": 58.25
+        },
+        {
+          "code": "002212",
+          "name": "天融信",
+          "close": 7.55,
+          "note": "均额 7.74 亿 · 换手 12.81%",
+          "low": 7.18,
+          "high": 8.0
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "close": 23.01,
+          "note": "均额 6.99 亿 · 换手 9.24%",
+          "low": 21.86,
+          "high": 24.39
+        },
+        {
+          "code": "003029",
+          "name": "吉大正元",
+          "close": 23.67,
+          "note": "均额 6.59 亿 · 换手 5.26%",
+          "low": 22.49,
+          "high": 25.09
+        }
+      ],
       "missing": []
     },
     "fb": {
       "name": "FB-Next",
       "status": "门控关闭",
       "enabled": false,
-      "reason": "中证1000 6130.16 / MA20 6064.30",
+      "reason": "中证1000 6259.00，MA20 为 6086.64",
       "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
       "rank": "C2 优先，同档开盘缺口升序",
       "limit": "按空余仓位，最多 6 仓",
-      "source": "V1125",
+      "source": "独立日线",
       "candidates": [],
       "missing": []
     },
@@ -94,23 +143,23 @@
       "gap": "−5% 至 −1%",
       "rank": "按 B2 分数降序，同分按原市场代码",
       "limit": "每日最多 2 只",
-      "source": "daily-master-quant",
+      "source": "独立日线",
       "candidates": [
         {
-          "code": "002617",
-          "name": "露笑科技",
-          "close": 5.7,
-          "note": "94.4 分 · 成交= 6.31亿 60日位=14.0% 量比20=2.50",
-          "low": 5.42,
-          "high": 5.64
+          "code": "002317",
+          "name": "众生药业",
+          "close": 22.26,
+          "note": "91.1 分 · 60 日位置 7.0% · 量比 1.85 · 成交 9.14 亿",
+          "low": 21.15,
+          "high": 22.03
         },
         {
-          "code": "000635",
-          "name": "英力特",
-          "close": 7.24,
-          "note": "91.1 分 · 成交= 3.07亿 60日位= 2.5% 量比20=1.46",
-          "low": 6.88,
-          "high": 7.16
+          "code": "600611",
+          "name": "大众交通",
+          "close": 4.18,
+          "note": "85.6 分 · 60 日位置 19.7% · 量比 1.24 · 成交 3.06 亿",
+          "low": 3.98,
+          "high": 4.13
         }
       ],
       "missing": []

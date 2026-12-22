@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "date": "2026-12-22",
+  "next_session": "2026-12-23",
+  "complete": true,
+  "pending": [],
+  "distinct": 0,
+  "overlaps": {},
+  "strategies": {
+    "rl": {
+      "name": "RL-Dragon+",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "最高 4 板，近 3 日最高 4 板，跌停 23 家，连板晋级率 25.0%",
+      "gap": "−3% 至 +7%",
+      "rank": "只核对最高排名一只，不递补",
+      "limit": "每日最多 1 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "g3": {
+      "name": "G3 单独运行",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "独立筛选，跳过 BF 分配和指数开关",
+      "gap": "正常交易且开盘不封涨跌停",
+      "rank": "优先 A 池，同池按前 20 日均额降序，A 不降 B",
+      "limit": "最多在持 1 只，已有仓位须跳过",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "v3": {
+      "name": "V3-Next",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "沪深300 3956.55，MA20 为 4006.14",
+      "gap": "−2% 至 −0.5%，不含上界",
+      "rank": "VWAP 乖离升序，保留前 20 名",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "core": {
+      "name": "Core-Rebound",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "前 20 日均额至少 5 亿，换手低于 20%",
+      "gap": "−5% 至 +6%",
+      "rank": "前 20 日均额降序",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "fb": {
+      "name": "FB-Next",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "中证1000 6132.67，MA20 为 6103.32",
+      "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
+      "rank": "C2 优先，同档开盘缺口升序",
+      "limit": "按空余仓位，最多 6 仓",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "b2": {
+      "name": "23-B2",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "首板 N1，60 日位置低于 20%，量比 1.2 至 3",
+      "gap": "−5% 至 −1%",
+      "rank": "按 B2 分数降序，同分按原市场代码",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "date": "2026-12-23",
+  "next_session": "2026-12-24",
+  "complete": true,
+  "pending": [],
+  "distinct": 5,
+  "overlaps": {},
+  "strategies": {
+    "rl": {
+      "name": "RL-Dragon+",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "最高 5 板，近 3 日最高 5 板，跌停 23 家，连板晋级率 9.1%",
+      "gap": "−3% 至 +7%",
+      "rank": "只核对最高排名一只，不递补",
+      "limit": "每日最多 1 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "g3": {
+      "name": "G3 单独运行",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "独立筛选，跳过 BF 分配和指数开关",
+      "gap": "正常交易且开盘不封涨跌停",
+      "rank": "优先 A 池，同池按前 20 日均额降序，A 不降 B",
+      "limit": "最多在持 1 只，已有仓位须跳过",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "close": 11.1,
+          "note": "A 池 · 3 分 · 前 20 日均额 8.67 亿",
+          "low": 10.0,
+          "high": 12.2,
+          "tier": "A"
+        },
+        {
+          "code": "002969",
+          "name": "嘉美包装",
+          "close": 9.54,
+          "note": "A 池 · 3 分 · 前 20 日均额 2.99 亿",
+          "low": 8.6,
+          "high": 10.48,
+          "tier": "A"
+        }
+      ],
+      "missing": []
+    },
+    "v3": {
+      "name": "V3-Next",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "沪深300 3929.45，MA20 为 4007.70",
+      "gap": "−2% 至 −0.5%，不含上界",
+      "rank": "VWAP 乖离升序，保留前 20 名",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "core": {
+      "name": "Core-Rebound",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "前 20 日均额至少 5 亿，换手低于 20%",
+      "gap": "−5% 至 +6%",
+      "rank": "前 20 日均额降序",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "fb": {
+      "name": "FB-Next",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "中证1000 5994.34，MA20 为 6125.96",
+      "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
+      "rank": "C2 优先，同档开盘缺口升序",
+      "limit": "按空余仓位，最多 6 仓",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "003043",
+          "name": "华亚智能",
+          "close": 45.9,
+          "note": "C1 · 首板 · 位置 0.913 · 换手 7.64% · 乖离 +1.80%",
+          "low": 43.61,
+          "high": 44.98,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "003012",
+          "name": "东鹏控股",
+          "close": 4.71,
+          "note": "C1 · 首板 · 位置 0.982 · 换手 3.39% · 乖离 +2.69%",
+          "low": 4.48,
+          "high": 4.61,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002101",
+          "name": "广东鸿图",
+          "close": 8.81,
+          "note": "C1 · 连板 · 位置 1.000 · 换手 4.74% · 乖离 +1.97%",
+          "low": 8.37,
+          "high": 8.63,
+          "tier": "C1",
+          "prev_limit": true
+        }
+      ],
+      "missing": []
+    },
+    "b2": {
+      "name": "23-B2",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "首板 N1，60 日位置低于 20%，量比 1.2 至 3",
+      "gap": "−5% 至 −1%",
+      "rank": "按 B2 分数降序，同分按原市场代码",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    }
+  }
+}

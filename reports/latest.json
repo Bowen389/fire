@@ -1,21 +1,36 @@
 {
   "schema": 1,
-  "date": "2026-12-23",
-  "next_session": "2026-12-24",
+  "date": "2026-12-24",
+  "next_session": "2026-12-25",
   "complete": true,
   "pending": [],
-  "distinct": 5,
-  "overlaps": {},
+  "distinct": 19,
+  "overlaps": {
+    "002472": {
+      "name": "双环传动",
+      "strategies": [
+        "G3 单独运行",
+        "Core-Rebound"
+      ]
+    },
+    "002979": {
+      "name": "雷赛智能",
+      "strategies": [
+        "G3 单独运行",
+        "Core-Rebound"
+      ]
+    }
+  },
   "strategies": {
     "rl": {
       "name": "RL-Dragon+",
       "status": "门控关闭",
       "enabled": false,
-      "reason": "最高 5 板，近 3 日最高 5 板，跌停 23 家，连板晋级率 9.1%",
+      "reason": "最高 3 板，近 3 日最高 5 板，跌停 13 家，连板晋级率 20.0%",
       "gap": "−3% 至 +7%",
       "rank": "只核对最高排名一只，不递补",
       "limit": "每日最多 1 只",
-      "source": "独立日线",
+      "source": "daily-master-quant",
       "candidates": [],
       "missing": []
     },
@@ -27,24 +42,24 @@
       "gap": "正常交易且开盘不封涨跌停",
       "rank": "优先 A 池，同池按前 20 日均额降序，A 不降 B",
       "limit": "最多在持 1 只，已有仓位须跳过",
-      "source": "独立日线",
+      "source": "top",
       "candidates": [
         {
-          "code": "002104",
-          "name": "恒宝股份",
-          "close": 11.1,
-          "note": "A 池 · 3 分 · 前 20 日均额 8.67 亿",
-          "low": 10.0,
-          "high": 12.2,
+          "code": "002472",
+          "name": "双环传动",
+          "close": 56.9,
+          "note": "A 池 · 3 分 · 前 20 日均额 17.61 亿",
+          "low": 51.22,
+          "high": 62.58,
           "tier": "A"
         },
         {
-          "code": "002969",
-          "name": "嘉美包装",
-          "close": 9.54,
-          "note": "A 池 · 3 分 · 前 20 日均额 2.99 亿",
-          "low": 8.6,
-          "high": 10.48,
+          "code": "002979",
+          "name": "雷赛智能",
+          "close": 62.47,
+          "note": "A 池 · 3 分 · 前 20 日均额 8.48 亿",
+          "low": 56.23,
+          "high": 68.71,
           "tier": "A"
         }
       ],
@@ -54,79 +69,229 @@
       "name": "V3-Next",
       "status": "门控关闭",
       "enabled": false,
-      "reason": "沪深300 3929.45，MA20 为 4007.70",
+      "reason": "沪深300 3929.50 / MA20 4009.15",
       "gap": "−2% 至 −0.5%，不含上界",
       "rank": "VWAP 乖离升序，保留前 20 名",
       "limit": "每日最多 2 只",
-      "source": "独立日线",
+      "source": "V1125",
       "candidates": [],
       "missing": []
     },
     "core": {
       "name": "Core-Rebound",
-      "status": "无候选",
+      "status": "有候选",
       "enabled": true,
       "reason": "前 20 日均额至少 5 亿，换手低于 20%",
       "gap": "−5% 至 +6%",
       "rank": "前 20 日均额降序",
       "limit": "每日最多 2 只",
-      "source": "独立日线",
-      "candidates": [],
+      "source": "V1125",
+      "candidates": [
+        {
+          "code": "002472",
+          "name": "双环传动",
+          "close": 56.9,
+          "note": "20日均额 17.61亿 · 换手 6.5% · 开盘 +3.3%",
+          "low": 54.06,
+          "high": 60.31
+        },
+        {
+          "code": "603662",
+          "name": "柯力传感",
+          "close": 67.98,
+          "note": "20日均额 9.86亿 · 换手 6.9% · 开盘 +0.5%",
+          "low": 64.59,
+          "high": 72.05
+        },
+        {
+          "code": "002979",
+          "name": "雷赛智能",
+          "close": 62.47,
+          "note": "20日均额 8.48亿 · 换手 10.9% · 开盘 +0.8%",
+          "low": 59.35,
+          "high": 66.21
+        },
+        {
+          "code": "603112",
+          "name": "华翔股份",
+          "close": 25.77,
+          "note": "20日均额 6.35亿 · 换手 7.0% · 开盘 +0.3%",
+          "low": 24.49,
+          "high": 27.31
+        }
+      ],
       "missing": []
     },
     "fb": {
       "name": "FB-Next",
       "status": "有候选",
       "enabled": true,
-      "reason": "中证1000 5994.34，MA20 为 6125.96",
+      "reason": "中证1000 6064.37 / MA20 6152.59",
       "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
       "rank": "C2 优先，同档开盘缺口升序",
       "limit": "按空余仓位，最多 6 仓",
-      "source": "独立日线",
+      "source": "V1125",
       "candidates": [
         {
-          "code": "003043",
-          "name": "华亚智能",
-          "close": 45.9,
-          "note": "C1 · 首板 · 位置 0.913 · 换手 7.64% · 乖离 +1.80%",
-          "low": 43.61,
-          "high": 44.98,
+          "code": "603976",
+          "name": "正川股份",
+          "close": 21.2,
+          "note": "首板 · C2 · pos60=0.662 · 换手 3.0% · 乖离 +2.80%",
+          "low": 20.57,
+          "high": 21.83,
+          "tier": "C2",
+          "prev_limit": false
+        },
+        {
+          "code": "603580",
+          "name": "艾艾精工",
+          "close": 45.07,
+          "note": "首板 · C2 · pos60=0.694 · 换手 5.3% · 乖离 +4.78%",
+          "low": 43.72,
+          "high": 46.42,
+          "tier": "C2",
+          "prev_limit": false
+        },
+        {
+          "code": "601005",
+          "name": "重庆钢铁",
+          "close": 1.07,
+          "note": "首板 · C1 · pos60=0.847 · 换手 8.0% · 乖离 +10.28%",
+          "low": 1.02,
+          "high": 1.04,
           "tier": "C1",
           "prev_limit": false
         },
         {
-          "code": "003012",
-          "name": "东鹏控股",
-          "close": 4.71,
-          "note": "C1 · 首板 · 位置 0.982 · 换手 3.39% · 乖离 +2.69%",
-          "low": 4.48,
-          "high": 4.61,
+          "code": "002126",
+          "name": "银轮股份",
+          "close": 27.73,
+          "note": "首板 · C1 · pos60=0.891 · 换手 4.6% · 乖离 +1.85%",
+          "low": 26.35,
+          "high": 27.17,
           "tier": "C1",
           "prev_limit": false
         },
         {
-          "code": "002101",
-          "name": "广东鸿图",
-          "close": 8.81,
-          "note": "C1 · 连板 · 位置 1.000 · 换手 4.74% · 乖离 +1.97%",
-          "low": 8.37,
-          "high": 8.63,
+          "code": "002292",
+          "name": "奥飞娱乐",
+          "close": 8.53,
+          "note": "首板 · C1 · pos60=0.911 · 换手 5.1% · 乖离 +2.15%",
+          "low": 8.11,
+          "high": 8.35,
           "tier": "C1",
-          "prev_limit": true
+          "prev_limit": false
+        },
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "close": 6.63,
+          "note": "首板 · C1 · pos60=0.916 · 换手 4.3% · 乖离 +1.91%",
+          "low": 6.3,
+          "high": 6.49,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "000628",
+          "name": "高新发展",
+          "close": 45.41,
+          "note": "首板 · C1 · pos60=0.928 · 换手 9.2% · 乖离 +3.10%",
+          "low": 43.14,
+          "high": 44.5,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "001339",
+          "name": "智微智能",
+          "close": 60.83,
+          "note": "首板 · C1 · pos60=0.930 · 换手 5.3% · 乖离 +2.53%",
+          "low": 57.79,
+          "high": 59.61,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002870",
+          "name": "香山股份",
+          "close": 37.66,
+          "note": "首板 · C1 · pos60=0.931 · 换手 3.2% · 乖离 +2.07%",
+          "low": 35.78,
+          "high": 36.9,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "605288",
+          "name": "凯迪股份",
+          "close": 66.45,
+          "note": "首板 · C1 · pos60=0.975 · 换手 3.2% · 乖离 +3.42%",
+          "low": 63.13,
+          "high": 65.12,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "600114",
+          "name": "东睦股份",
+          "close": 23.09,
+          "note": "首板 · C1 · pos60=0.976 · 换手 3.4% · 乖离 +2.34%",
+          "low": 21.94,
+          "high": 22.62,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002232",
+          "name": "启明信息",
+          "close": 14.7,
+          "note": "首板 · C1 · pos60=0.977 · 换手 3.1% · 乖离 +3.92%",
+          "low": 13.97,
+          "high": 14.4,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "000985",
+          "name": "大庆华科",
+          "close": 16.86,
+          "note": "首板 · C1 · pos60=0.980 · 换手 9.2% · 乖离 +4.98%",
+          "low": 16.02,
+          "high": 16.52,
+          "tier": "C1",
+          "prev_limit": false
         }
       ],
       "missing": []
     },
     "b2": {
       "name": "23-B2",
-      "status": "无候选",
+      "status": "有候选",
       "enabled": true,
       "reason": "首板 N1，60 日位置低于 20%，量比 1.2 至 3",
       "gap": "−5% 至 −1%",
       "rank": "按 B2 分数降序，同分按原市场代码",
       "limit": "每日最多 2 只",
-      "source": "独立日线",
-      "candidates": [],
+      "source": "daily-master-quant",
+      "candidates": [
+        {
+          "code": "600293",
+          "name": "三峡新材",
+          "close": 3.03,
+          "note": "94.4 分 · 成交= 4.80亿 60日位= 0.7% 量比20=2.96",
+          "low": 2.88,
+          "high": 2.99
+        },
+        {
+          "code": "600721",
+          "name": "百花医药",
+          "close": 9.01,
+          "note": "94.4 分 · 成交= 9.07亿 60日位=11.4% 量比20=2.36",
+          "low": 8.56,
+          "high": 8.91
+        }
+      ],
       "missing": []
     }
   }

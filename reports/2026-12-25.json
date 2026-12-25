@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "date": "2026-12-25",
+  "next_session": "2026-12-28",
+  "complete": true,
+  "pending": [],
+  "distinct": 4,
+  "overlaps": {
+    "002882": {
+      "name": "金龙羽",
+      "strategies": [
+        "FB-Next",
+        "23-B2"
+      ]
+    },
+    "603906": {
+      "name": "龙蟠科技",
+      "strategies": [
+        "FB-Next",
+        "23-B2"
+      ]
+    }
+  },
+  "strategies": {
+    "rl": {
+      "name": "RL-Dragon+",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "最高 4 板，近 3 日最高 5 板，跌停 68 家，连板晋级率 37.5%",
+      "gap": "−3% 至 +7%",
+      "rank": "只核对最高排名一只，不递补",
+      "limit": "每日最多 1 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "g3": {
+      "name": "G3 单独运行",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "独立筛选，跳过 BF 分配和指数开关",
+      "gap": "正常交易且开盘不封涨跌停",
+      "rank": "优先 A 池，同池按前 20 日均额降序，A 不降 B",
+      "limit": "最多在持 1 只，已有仓位须跳过",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "v3": {
+      "name": "V3-Next",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "沪深300 3902.84，MA20 为 4001.14",
+      "gap": "−2% 至 −0.5%，不含上界",
+      "rank": "VWAP 乖离升序，保留前 20 名",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "core": {
+      "name": "Core-Rebound",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "前 20 日均额至少 5 亿，换手低于 20%",
+      "gap": "−5% 至 +6%",
+      "rank": "前 20 日均额降序",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "fb": {
+      "name": "FB-Next",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "中证1000 5930.48，MA20 为 6149.97",
+      "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
+      "rank": "C2 优先，同档开盘缺口升序",
+      "limit": "按空余仓位，最多 6 仓",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "close": 21.02,
+          "note": "C1 · 首板 · 位置 0.951 · 换手 6.76% · 乖离 +3.21%",
+          "low": 19.97,
+          "high": 20.59,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002645",
+          "name": "华宏科技",
+          "close": 13.54,
+          "note": "C1 · 首板 · 位置 0.952 · 换手 9.32% · 乖离 +2.58%",
+          "low": 12.87,
+          "high": 13.26,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "close": 14.91,
+          "note": "C1 · 首板 · 位置 0.955 · 换手 8.21% · 乖离 +2.83%",
+          "low": 14.17,
+          "high": 14.61,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "600120",
+          "name": "浙江东方",
+          "close": 4.77,
+          "note": "C1 · 首板 · 位置 0.985 · 换手 6.40% · 乖离 +2.38%",
+          "low": 4.54,
+          "high": 4.67,
+          "tier": "C1",
+          "prev_limit": false
+        }
+      ],
+      "missing": []
+    },
+    "b2": {
+      "name": "23-B2",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "首板 N1，60 日位置低于 20%，量比 1.2 至 3",
+      "gap": "−5% 至 −1%",
+      "rank": "按 B2 分数降序，同分按原市场代码",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "close": 21.02,
+          "note": "88.9 分 · 60 日位置 16.9% · 量比 2.66 · 成交 3.40 亿",
+          "low": 19.97,
+          "high": 20.8
+        },
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "close": 14.91,
+          "note": "82.2 分 · 60 日位置 17.1% · 量比 2.23 · 成交 7.81 亿",
+          "low": 14.17,
+          "high": 14.76
+        }
+      ],
+      "missing": []
+    }
+  }
+}

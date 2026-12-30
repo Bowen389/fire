@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "next_session": "2026-12-31",
+  "complete": true,
+  "pending": [],
+  "distinct": 12,
+  "overlaps": {
+    "603906": {
+      "name": "龙蟠科技",
+      "strategies": [
+        "G3 单独运行",
+        "Core-Rebound"
+      ]
+    },
+    "603876": {
+      "name": "鼎胜新材",
+      "strategies": [
+        "FB-Next",
+        "23-B2"
+      ]
+    },
+    "002378": {
+      "name": "章源钨业",
+      "strategies": [
+        "FB-Next",
+        "23-B2"
+      ]
+    },
+    "002805": {
+      "name": "丰元股份",
+      "strategies": [
+        "FB-Next",
+        "23-B2"
+      ]
+    }
+  },
+  "strategies": {
+    "rl": {
+      "name": "RL-Dragon+",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "最高 3 板，近 3 日最高 4 板，跌停 48 家，连板晋级率 14.3%",
+      "gap": "−3% 至 +7%",
+      "rank": "只核对最高排名一只，不递补",
+      "limit": "每日最多 1 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "g3": {
+      "name": "G3 单独运行",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "独立筛选，跳过 BF 分配和指数开关",
+      "gap": "正常交易且开盘不封涨跌停",
+      "rank": "优先 A 池，同池按前 20 日均额降序，A 不降 B",
+      "limit": "最多在持 1 只，已有仓位须跳过",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "close": 17.05,
+          "note": "A 池 · 3 分 · 前 20 日均额 5.24 亿",
+          "low": 15.36,
+          "high": 18.75,
+          "tier": "A"
+        }
+      ],
+      "missing": []
+    },
+    "v3": {
+      "name": "V3-Next",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "沪深300 3950.52，MA20 为 3975.63",
+      "gap": "−2% 至 −0.5%，不含上界",
+      "rank": "VWAP 乖离升序，保留前 20 名",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [],
+      "missing": []
+    },
+    "core": {
+      "name": "Core-Rebound",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "前 20 日均额至少 5 亿，换手低于 20%",
+      "gap": "−5% 至 +6%",
+      "rank": "前 20 日均额降序",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "close": 17.05,
+          "note": "均额 5.24 亿 · 换手 17.98%",
+          "low": 16.2,
+          "high": 18.07
+        }
+      ],
+      "missing": []
+    },
+    "fb": {
+      "name": "FB-Next",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "中证1000 5879.39，MA20 为 6098.40",
+      "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
+      "rank": "C2 优先，同档开盘缺口升序",
+      "limit": "按空余仓位，最多 6 仓",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "605255",
+          "name": "天普股份",
+          "close": 29.81,
+          "note": "C2 · 连板 · 位置 0.502 · 换手 6.64% · 乖离 +7.44%",
+          "low": 28.92,
+          "high": 30.7,
+          "tier": "C2",
+          "prev_limit": true
+        },
+        {
+          "code": "000020",
+          "name": "深华发Ａ",
+          "close": 9.65,
+          "note": "C1 · 首板 · 位置 0.851 · 换手 6.89% · 乖离 +5.07%",
+          "low": 9.17,
+          "high": 9.45,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "000717",
+          "name": "中南股份",
+          "close": 1.87,
+          "note": "C1 · 首板 · 位置 0.885 · 换手 3.26% · 乖离 +1.95%",
+          "low": 1.78,
+          "high": 1.83,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "603876",
+          "name": "鼎胜新材",
+          "close": 12.27,
+          "note": "C1 · 首板 · 位置 0.893 · 换手 4.93% · 乖离 +1.70%",
+          "low": 11.66,
+          "high": 12.02,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002812",
+          "name": "恩捷股份",
+          "close": 43.29,
+          "note": "C1 · 首板 · 位置 0.897 · 换手 4.66% · 乖离 +2.30%",
+          "low": 41.13,
+          "high": 42.42,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002105",
+          "name": "信隆健康",
+          "close": 5.05,
+          "note": "C1 · 首板 · 位置 0.912 · 换手 6.47% · 乖离 +3.62%",
+          "low": 4.8,
+          "high": 4.94,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002378",
+          "name": "章源钨业",
+          "close": 16.7,
+          "note": "C1 · 首板 · 位置 0.920 · 换手 3.81% · 乖离 +4.57%",
+          "low": 15.87,
+          "high": 16.36,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "002805",
+          "name": "丰元股份",
+          "close": 13.45,
+          "note": "C1 · 首板 · 位置 0.934 · 换手 9.48% · 乖离 +6.89%",
+          "low": 12.78,
+          "high": 13.18,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "601106",
+          "name": "中国一重",
+          "close": 2.87,
+          "note": "C1 · 首板 · 位置 0.949 · 换手 2.70% · 乖离 +1.56%",
+          "low": 2.73,
+          "high": 2.81,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "000839",
+          "name": "国安股份",
+          "close": 2.6,
+          "note": "C1 · 首板 · 位置 0.959 · 换手 5.89% · 乖离 +1.50%",
+          "low": 2.47,
+          "high": 2.54,
+          "tier": "C1",
+          "prev_limit": false
+        },
+        {
+          "code": "000688",
+          "name": "国城矿业",
+          "close": 19.7,
+          "note": "C1 · 首板 · 位置 0.976 · 换手 3.16% · 乖离 +4.57%",
+          "low": 18.72,
+          "high": 19.3,
+          "tier": "C1",
+          "prev_limit": false
+        }
+      ],
+      "missing": []
+    },
+    "b2": {
+      "name": "23-B2",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "首板 N1，60 日位置低于 20%，量比 1.2 至 3",
+      "gap": "−5% 至 −1%",
+      "rank": "按 B2 分数降序，同分按原市场代码",
+      "limit": "每日最多 2 只",
+      "source": "独立日线",
+      "candidates": [
+        {
+          "code": "002378",
+          "name": "章源钨业",
+          "close": 16.7,
+          "note": "97.8 分 · 60 日位置 10.4% · 量比 1.65 · 成交 7.27 亿",
+          "low": 15.87,
+          "high": 16.53
+        },
+        {
+          "code": "002805",
+          "name": "丰元股份",
+          "close": 13.45,
+          "note": "97.8 分 · 60 日位置 15.0% · 量比 1.83 · 成交 3.32 亿",
+          "low": 12.78,
+          "high": 13.31
+        },
+        {
+          "code": "603876",
+          "name": "鼎胜新材",
+          "close": 12.27,
+          "note": "94.4 分 · 60 日位置 7.7% · 量比 2.88 · 成交 5.53 亿",
+          "low": 11.66,
+          "high": 12.14
+        }
+      ],
+      "missing": []
+    }
+  }
+}
